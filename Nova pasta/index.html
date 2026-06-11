@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Feliz Dia dos Namorados ❤️
+</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:#000;
+
+overflow:hidden;
+
+height:100vh;
+width:100vw;
+
+}
+
+/* ENVELOPE */
+
+#intro{
+
+position:fixed;
+
+inset:0;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+rgba(0,0,0,.75);
+
+z-index:9999;
+
+}
+
+.envelope-container{
+
+text-align:center;
+
+cursor:pointer;
+
+animation:
+floating 3s ease-in-out infinite;
+
+}
+
+@keyframes floating{
+
+50%{
+transform:
+translateY(-12px);
+}
+
+}
+
+.envelope-title{
+
+font-family:
+'Great Vibes',cursive;
+
+font-size:3rem;
+
+color:white;
+
+margin-bottom:25px;
+
+text-shadow:
+0 0 15px white;
+
+}
+
+.envelope{
+
+width:280px;
+
+height:180px;
+
+position:relative;
+
+margin:auto;
+
+}
+
+.base{
+
+position:absolute;
+
+bottom:0;
+
+width:100%;
+
+height:100%;
+
+background:#f6e7cc;
+
+border-radius:6px;
+
+}
+
+.flap{
+
+position:absolute;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:#e9d6b3;
+
+clip-path:
+polygon(
+0 0,
+100% 0,
+50% 55%
+);
+
+transform-origin:top;
+
+transition:1s;
+
+}
+
+.envelope.open .flap{
+
+transform:
+rotateX(180deg);
+
+}
+
+.click-text{
+
+margin-top:20px;
+
+color:white;
+
+}
+
+/* CENA */
+
+#site{
+
+display:none;
+
+width:100vw;
+height:100vh;
+
+position:relative;
+
+}
+
+.scene{
+
+position:fixed;
+
+inset:0;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.scene-image{
+
+width:100%;
+height:100%;
+
+object-fit:contain;
+
+}
+
+/* HOTSPOTS */
+
+.hotspot{
+
+position:absolute;
+
+width:7vw;
+height:7vw;
+
+min-width:60px;
+min-height:60px;
+
+border:none;
+
+border-radius:50%;
+
+background:transparent;
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.hotspot:hover{
+
+transform:scale(1.15);
+
+box-shadow:
+
+0 0 20px gold,
+
+0 0 40px gold,
+
+0 0 60px rgba(255,215,0,.8);
+
+}
+
+/* Girassol superior */
+
+.h1{
+
+top:28%;
+left:46%;
+
+}
+
+/* Rosa esquerda */
+
+.h2{
+
+top:39%;
+left:31%;
+
+}
+
+/* Rosa direita */
+
+.h3{
+
+top:39%;
+left:61%;
+
+}
+
+/* Girassol esquerda */
+
+.h4{
+
+top:56%;
+left:30%;
+
+}
+
+/* Rosa central */
+
+.h5{
+
+top:54%;
+left:46%;
+
+}
+
+/* Girassol direita */
+
+.h6{
+
+top:58%;
+left:62%;
+
+}
+
+/* Rosa inferior */
+
+.h7{
+
+top:76%;
+left:46%;
+
+}
+
+/* CARTAS */
+
+.modal{
+
+position:fixed;
+
+inset:0;
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+background:
+rgba(0,0,0,.75);
+
+z-index:99999;
+
+}
+
+.card{
+
+background:
+linear-gradient(
+135deg,
+#fffaf0,
+#fff4e7
+);
+
+width:90%;
+max-width:700px;
+
+padding:40px;
+
+border-radius:25px;
+
+border:
+2px solid #ead6aa;
+
+box-shadow:
+0 0 50px rgba(0,0,0,.4);
+
+animation:
+appear .5s ease;
+
+text-align:center;
+
+}
+
+@keyframes appear{
+
+from{
+
+opacity:0;
+
+transform:
+scale(.8);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+scale(1);
+
+}
+
+}
+
+.card h2{
+
+font-family:
+'Great Vibes',cursive;
+
+font-size:3rem;
+
+color:#b4003c;
+
+margin-bottom:20px;
+
+}
+
+.card p{
+
+font-family:
+'Playfair Display',serif;
+
+font-size:1.2rem;
+
+line-height:1.8;
+
+color:#333;
+
+}
+
+.close-btn{
+
+margin-top:25px;
+
+padding:12px 28px;
+
+border:none;
+
+border-radius:12px;
+
+background:#b4003c;
+
+color:white;
+
+cursor:pointer;
+
+font-size:1rem;
+
+}
+
+/* CORAÇÕES */
+
+.heart{
+
+position:fixed;
+
+pointer-events:none;
+
+z-index:999999;
+
+}
+
+@media(max-width:768px){
+
+.envelope-title{
+
+font-size:2rem;
+
+}
+
+.card{
+
+padding:25px;
+
+}
+
+.card h2{
+
+font-size:2.2rem;
+
+}
+
+.card p{
+
+font-size:1rem;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="intro">
+
+<div
+class="envelope-container"
+onclick="openEnvelope()">
+
+<div
+class="envelope-title">
+
+Para o amor da minha vida ❤️
+
+</div>
+
+<div
+class="envelope"
+id="envelope">
+
+<div class="base"></div>
+
+<div class="flap"></div>
+
+</div>
+
+<div class="click-text">
+
+Clique para abrir
+
+</div>
+
+</div>
+
+</div>
+
+<div id="site">
+
+<div class="scene">
+
+<img
+src="cena-romantica.png"
+class="scene-image">
+
+<button
+class="hotspot h1"
+onclick="flowerEffect(event);showLetter(0)">
+</button>
+
+<button
+class="hotspot h2"
+onclick="flowerEffect(event);showLetter(1)">
+</button>
+
+<button
+class="hotspot h3"
+onclick="flowerEffect(event);showLetter(2)">
+</button>
+
+<button
+class="hotspot h4"
+onclick="flowerEffect(event);showLetter(3)">
+</button>
+
+<button
+class="hotspot h5"
+onclick="flowerEffect(event);showLetter(4)">
+</button>
+
+<button
+class="hotspot h6"
+onclick="flowerEffect(event);showLetter(5)">
+</button>
+
+<button
+class="hotspot h7"
+onclick="flowerEffect(event);showLetter(6)">
+</button>
+
+</div>
+
+</div>
+
+<div
+class="modal"
+id="modal">
+
+<div class="card">
+
+<h2>
+Minha Carta ❤️
+</h2>
+
+<p id="message">
+</p>
+
+<button
+class="close-btn"
+onclick="closeLetter()">
+
+Fechar
+
+</button>
+
+</div>
+
+</div><script>
+
+const letters = [
+
+"Você é a flor mais linda de todos os jardins, a estrela mais brilhante de todas as galáxias, a joia mais rara e preciosa de todo o planeta, minha princesinha, meu raio de luz, hoje e sempre.",
+
+"Eu te amo mais que as palavras podem dizer, mais que todo o brilho do Sol, mais que o tamanho do universo, daqui até o infinito de ida e volta, te amo mais que a profundidade e toda a água do oceano, eu te amo com todo o meu coração e com toda a minha alma, meu amor.",
+
+"Receber você na minha vida foi a melhor coisa que já me aconteceu, chamar você de meu amor é o maior privilégio que eu tenho, você é o melhor presente que eu já recebi e o meu tesouro mais precioso, que eu sempre vou cuidar com a minha vida.",
+
+"Eu sei que não sou o namorado perfeito e que eu erro muito, mas no que eu sempre estive certo é no meu amor por você, então por favor me deixa tentar ser o melhor pra você.",
+
+"Você virou a minha vida e o meu mundo de ponta-cabeça, mudou tudo para melhor, me devolveu as cores e o amor que me faltava, você é a namorada perfeita, a melhor namorada do mundo e eu quero você pra toda a minha vida.",
+
+"Me desculpa por nem sempre te tratar como você merece meu amor, eu prometo que sempre vou buscar melhorar por você e te dar todo o amor e carinho do mundo.",
+
+"Eu quero você, só você e mais ninguém, daqui até o fim do mundo, não importa o que os outros digam, não importa a distância e nem as nossas diferenças."
+
+];
+
+function openEnvelope(){
+
+    const envelope =
+    document.getElementById("envelope");
+
+    envelope.classList.add("open");
+
+    setTimeout(()=>{
+
+        document
+        .getElementById("intro")
+        .style.display="none";
+
+        document
+        .getElementById("site")
+        .style.display="block";
+
+    },900);
+
+}
+
+function showLetter(index){
+
+    document
+    .getElementById("message")
+    .innerText = letters[index];
+
+    document
+    .getElementById("modal")
+    .style.display = "flex";
+
+}
+
+function closeLetter(){
+
+    document
+    .getElementById("modal")
+    .style.display = "none";
+
+}
+
+function flowerEffect(event){
+
+    const x = event.clientX;
+    const y = event.clientY;
+
+    for(let i=0;i<14;i++){
+
+        const heart =
+        document.createElement("div");
+
+        heart.classList.add("heart");
+
+        heart.innerHTML="❤️";
+
+        heart.style.left =
+        x + "px";
+
+        heart.style.top =
+        y + "px";
+
+        heart.style.fontSize =
+        (16 + Math.random()*12) + "px";
+
+        document.body.appendChild(heart);
+
+        const angle =
+        Math.random() *
+        Math.PI * 2;
+
+        const distance =
+        60 + Math.random()*80;
+
+        heart.animate(
+
+        [
+
+        {
+            transform:
+            "translate(0,0)",
+            opacity:1
+        },
+
+        {
+            transform:
+            `translate(
+            ${Math.cos(angle)*distance}px,
+            ${Math.sin(angle)*distance}px
+            )`,
+
+            opacity:0
+        }
+
+        ],
+
+        {
+            duration:1000,
+            easing:"ease-out"
+        }
+
+        );
+
+        setTimeout(()=>{
+
+            heart.remove();
+
+        },1000);
+
+    }
+
+}
+
+document
+.getElementById("modal")
+.addEventListener(
+
+"click",
+
+function(event){
+
+    if(
+       event.target.id
+       ===
+       "modal"
+    ){
+
+        closeLetter();
+
+    }
+
+}
+
+);
+
+document.addEventListener(
+
+"keydown",
+
+function(event){
+
+    if(
+       event.key
+       ===
+       "Escape"
+    ){
+
+        closeLetter();
+
+    }
+
+}
+
+);
+
+</script>
+
+</body>
+</html>
